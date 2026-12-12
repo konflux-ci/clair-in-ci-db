@@ -54,15 +54,15 @@ Tekton Push Pipeline
 
 This is the most critical and failure-prone step in the entire pipeline.
 
-| Property | Value |
-|----------|-------|
-| Task bundle | `run-script-oci-ta:0.1` |
-| Runner image | `quay.io/projectquay/clair-action:v0.0.16` |
+| Property | Value                                                      |
+|----------|------------------------------------------------------------|
+| Task bundle | `run-script-oci-ta:0.1`                                    |
+| Runner image | `quay.io/konflux-ci/clair-action:v0.0.17`                  |
 | Command | `DB_PATH=matcher.db /bin/clair-action --level info update` |
-| Hermetic | **No** — explicitly set `HERMETIC: "false"` |
-| CPU | 2 cores request, 4 cores limit |
-| Memory | 16 GiB request, 32 GiB limit |
-| Timeout | 2 hours |
+| Hermetic | **No** — explicitly set `HERMETIC: "false"`                |
+| CPU | 2 cores request, 4 cores limit                             |
+| Memory | 16 GiB request, 32 GiB limit                               |
+| Timeout | 2 hours                                                    |
 
 Why non-hermetic: The vulnerability database must be downloaded from live upstream sources (NVD, Red Hat, etc.) at build time. This is the only step in the pipeline that has network access — all other steps run hermetically.
 
