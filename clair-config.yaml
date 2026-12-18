@@ -1,4 +1,14 @@
 updaters:
     config:
         rhel-vex:
-            compressed_file_timeout: "15m"
+            compressed_file_timeout: "30m"
+    sets:
+    - alpine
+    - aws
+    - clair.cvss
+    - debian
+    - osv
+    - photon
+    - rhel-vex
+    - suse
+    - ubuntu
