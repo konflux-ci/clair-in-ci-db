@@ -59,15 +59,15 @@ finally:
 
 This step downloads the latest Clair vulnerability database. It is the most resource-intensive and failure-prone task.
 
-| Property | Value |
-|----------|-------|
-| Task | `run-script-oci-ta` |
-| Runner image | `quay.io/projectquay/clair-action:v0.0.16` |
+| Property | Value                                                      |
+|----------|------------------------------------------------------------|
+| Task | `run-script-oci-ta`                                        |
+| Runner image | `quay.io/konflux-ci/clair-action:v0.0.17`                  |
 | Command | `DB_PATH=matcher.db /bin/clair-action --level info update` |
-| Hermetic | **No** (needs network access to download DB) |
-| CPU request/limit | 2 / 4 cores |
-| Memory request/limit | 16 GiB / 32 GiB |
-| Timeout | 2 hours |
+| Hermetic | **No** (needs network access to download DB)               |
+| CPU request/limit | 2 / 4 cores                                                |
+| Memory request/limit | 16 GiB / 32 GiB                                            |
+| Timeout | 2 hours                                                    |
 
 The output artifact (`SCRIPT_ARTIFACT`) is passed to `prefetch-dependencies`, which means the `matcher.db` file is included in the source artifact chain and eventually available during the `build-container` step where the Dockerfile `COPY matcher.db /tmp/matcher.db` picks it up.
 
